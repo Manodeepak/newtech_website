@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us & Milestones — NEWTECH AUTO COMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">IATF 16949:2016 Certified | 'Challenges with World Technologies'</div>
+    <h1 class="hero-title">About Newtech Auto Components</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Premier Tier-1 manufacturer with 10 operating plants across Chennai and Gujarat, 244 precision machines, and over two decades of engineering excellence.
+    </p>
+  </div>
+</section>
+
+<!-- Corporate Overview & Vision / Mission -->
+<section class="section">
+  <div class="container">
+    <div style="max-width:1000px; margin:0 auto;">
+      <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+        <div class="section-subtitle">Corporate Background</div>
+        <h2 class="section-title">Precision Engineering Driven by Technological Mastery</h2>
+      </div>
+
+      <p style="font-size:1.1rem; line-height:1.8; color:var(--color-slate-700); margin-bottom:1.5rem;">
+        {{ profile.detailed_history|default:profile.short_intro }}
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2rem; margin:2.5rem 0;">
+        <div style="background:var(--color-navy-900); color:var(--color-white); padding:2rem; border-radius:var(--radius-lg); border-left:4px solid var(--color-accent);">
+          <div style="font-size:2rem; color:var(--color-accent); margin-bottom:0.75rem;">🎯</div>
+          <h3 style="color:var(--color-white); margin-bottom:0.75rem;">Our Vision</h3>
+          <p style="color:var(--color-slate-400); font-size:0.95rem; line-height:1.7;">
+            {{ profile.vision }}
+          </p>
+        </div>
+
+        <div style="background:var(--color-navy-800); color:var(--color-white); padding:2rem; border-radius:var(--radius-lg); border-left:4px solid var(--color-primary);">
+          <div style="font-size:2rem; color:var(--color-primary); margin-bottom:0.75rem;">🚀</div>
+          <h3 style="color:var(--color-white); margin-bottom:0.75rem;">Our Mission</h3>
+          <p style="color:var(--color-slate-400); font-size:0.95rem; line-height:1.7;">
+            {{ profile.mission }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Strength Section -->
+<section class="section" style="background:var(--color-slate-100);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Human Capital & Expertise</div>
+      <h2 class="section-title">Our Team Strength (1,060+ Workforce)</h2>
+      <p class="section-desc">Empowered engineers, metrology specialists, and precision machinists operating continuous 3-shift manufacturing across 10 plants.</p>
+    </div>
+
+    <div class="team-grid">
+      {% for t in team_breakdown %}
+        <div class="team-card">
+          <div class="team-count">{{ t.count }}</div>
+          <h3 class="team-role">{{ t.role }}</h3>
+          <p class="team-desc">{{ t.desc }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Sales Growth Trend -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Financial Performance</div>
+      <h2 class="section-title">Consistent Multi-Decade Revenue Growth</h2>
+      <p class="section-desc">From ₹2.11 Crores in FY 2005-06 to a record ₹111.34 Crores in FY 2024-25 (UOM: INR in Crores).</p>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-header">
+        <div>
+          <h3 style="margin:0; font-size:1.25rem;">Annual Sales Revenue Progression</h3>
+          <span style="color:var(--color-slate-400); font-size:0.85rem;">Values in ₹ Crores (INR)</span>
+        </div>
+        <div class="chart-current-badge">
+          FY 2024-25: ₹111.34 Cr
+        </div>
+      </div>
+
+      <div class="sales-bars-wrapper">
+        {% for item in sales_trend %}
+          <div class="sales-bar-col">
+            <span class="bar-val">{{ item.revenue }}</span>
+            <div class="bar-fill" style="height: {{ item.bar_pct }}%;"></div>
+            <span class="bar-label">{{ item.year }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Historical Milestones Timeline -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Company Journey</div>
+      <h2 class="section-title">Milestones & Technological Evolutions</h2>
+      <p class="section-desc">Over two decades of continuous expansion, customer OEM approvals, metrology installations, and multi-plant development.</p>
+    </div>
+
+    <div class="timeline">
+      {% for milestone in milestones %}
+        <div class="timeline-item">
+          <div class="timeline-badge"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">{{ milestone.year }}</div>
+            <h4 style="color:var(--color-navy-900); font-size:1.15rem; margin:0.25rem 0;">{{ milestone.title }}</h4>
+            <p style="color:var(--color-slate-600); font-size:0.9rem; margin-bottom:0.5rem;">{{ milestone.description }}</p>
+            {% if milestone.achievement %}
+              <div class="timeline-highlight">
+                ★ {{ milestone.achievement }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Group Companies Structure -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Corporate Structure</div>
+      <h2 class="section-title">Our Group of Companies</h2>
+      <p class="section-desc">Synergistic engineering units dedicated to automotive, export hydraulics, and agricultural wet braking.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for group in group_companies %}
+        <div class="card">
+          <div class="card-body">
+            <div class="card-category">Group Entity {{ forloop.counter }}</div>
+            <h3 class="card-title" style="color:var(--color-navy-900);">{{ group.name }}</h3>
+            <p class="card-text">{{ group.business_focus }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

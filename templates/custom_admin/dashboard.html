@@ -1,0 +1,77 @@
+{% extends 'custom_admin/base_admin.html' %}
+
+{% block title %}CMS Dashboard — Newtech Autocomponents{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+  <div>
+    <h1 style="color:#fff; font-size:1.75rem; margin:0;">Corporate CMS Dashboard</h1>
+    <p style="color:#94a3b8; font-size:0.9rem; margin-top:0.25rem;">Overview of incoming inquiries, applications, and system content.</p>
+  </div>
+  <div>
+    <span class="badge-status badge-done">CMS System Operational</span>
+  </div>
+</div>
+
+<!-- Metrics Cards Grid -->
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.5rem; margin-bottom:3rem;">
+  <div style="background:#1e293b; padding:1.5rem; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+    <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Total Inquiries</div>
+    <div style="font-size:2.25rem; font-weight:800; color:#38bdf8; margin:0.25rem 0;">{{ total_enquiries }}</div>
+    <span style="font-size:0.8rem; color:#f59e0b;">{{ new_enquiries }} New Unread</span>
+  </div>
+
+  <div style="background:#1e293b; padding:1.5rem; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+    <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Job Applications</div>
+    <div style="font-size:2.25rem; font-weight:800; color:#10b981; margin:0.25rem 0;">{{ total_applications }}</div>
+    <span style="font-size:0.8rem; color:#94a3b8;">{{ pending_applications }} Pending Review</span>
+  </div>
+
+  <div style="background:#1e293b; padding:1.5rem; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+    <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Active Openings</div>
+    <div style="font-size:2.25rem; font-weight:800; color:#f59e0b; margin:0.25rem 0;">{{ active_jobs }}</div>
+    <span style="font-size:0.8rem; color:#94a3b8;">Live Job Postings</span>
+  </div>
+
+  <div style="background:#1e293b; padding:1.5rem; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+    <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Published Products</div>
+    <div style="font-size:2.25rem; font-weight:800; color:#fff; margin:0.25rem 0;">{{ total_products }}</div>
+    <span style="font-size:0.8rem; color:#94a3b8;">Across 6 Categories</span>
+  </div>
+</div>
+
+<!-- Recent Inquiries Table -->
+<h3 style="color:#fff; margin-bottom:1rem;">Recent Contact Inquiries</h3>
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Date</th>
+      <th>Contact Name</th>
+      <th>Company</th>
+      <th>Subject</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for enq in recent_enquiries %}
+      <tr>
+        <td>#{{ enq.id }}</td>
+        <td>{{ enq.created_at|date:"d M Y H:i" }}</td>
+        <td><strong>{{ enq.name }}</strong><br><small style="color:#94a3b8;">{{ enq.email }}</small></td>
+        <td>{{ enq.company_name|default:"N/A" }}</td>
+        <td>{{ enq.subject }}</td>
+        <td>
+          <span class="badge-status {% if enq.status == 'NEW' %}badge-new{% else %}badge-done{% endif %}">
+            {{ enq.get_status_display }}
+          </span>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6" style="text-align:center; color:#94a3b8;">No inquiries recorded yet.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

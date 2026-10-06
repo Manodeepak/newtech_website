@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ company_name }} {% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ company_name }} is an {{ company_certification }} premier manufacturer of precision automotive braking parts, steering knuckles, differential units, and hydraulic components.{% endblock %}">
+  <meta name="keywords" content="Automotive Components, Precision Machining, IATF 16949, Hydraulic Parts, Steering Knuckle, Differential Unit, Wet Braking Parts, Thirumudivakkam, Chennai">
+  <meta property="og:title" content="{{ company_name }} — Precision Engineering & Manufacturing">
+  <meta property="og:description" content="IATF 16949:2016 Certified Corporate Supplier for Automotive & Heavy Hydraulic Components.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <!-- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>"> -->
+  <link rel="icon"
+        type="image/png"
+        href="{% static 'media/logo.png' %}">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <!-- <div class="top-bar">
+    <div class="container">
+      <div class="top-info">
+        <span>📍 10 Plants: SIDCO Thirumudivakkam, Chennai & GIDC Ankleshwar, Gujarat</span>
+        <span>📞 {{ site_settings.company_phone|default:"+91 44 2478 0000" }}</span>
+        <span>✉️ {{ site_settings.sales_email|default:"sales@newtechautocomponents.com" }}</span>
+      </div>
+      <div class="top-badge">
+        🏆 IATF 16949:2016 Certified (TÜV NORD)
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Main Navigation Header -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="{% url 'core:home' %}" class="brand-logo" title="Newtech Auto Components Pvt Ltd">
+          <img src="{% static 'media/logo.png' %}"
+               alt="NEWTECH AUTO COMPONENTS PVT LTD"
+               class="company-logo">
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="{% url 'core:home' %}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
+         
+          <div class="nav-dropdown">
+            <button class="nav-link nav-dropdown-toggle {% if active_page in 'about,facilities,careers' %}active{% endif %}" aria-expanded="false" aria-haspopup="true">
+              Company <span class="nav-chevron">▼</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="{% url 'company:about' %}" class="dropdown-link {% if active_page == 'about' %}active{% endif %}">About Us & Milestones</a>
+              <a href="{% url 'facilities:facilities' %}" class="dropdown-link {% if active_page == 'facilities' %}active{% endif %}">Plant Facilities</a>
+              <a href="{% url 'company:group_companies' %}" class="dropdown-link">Group Companies</a>
+              <a href="{% url 'careers:careers' %}" class="dropdown-link {% if active_page == 'careers' %}active{% endif %}">Careers</a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <button class="nav-link nav-dropdown-toggle {% if active_page in 'products,manufacturing,quality,customers' %}active{% endif %}" aria-expanded="false" aria-haspopup="true">
+              Capabilities <span class="nav-chevron">▼</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="{% url 'products:product_list' %}" class="dropdown-link {% if active_page == 'products' %}active{% endif %}">Products Catalog</a>
+              <a href="{% url 'manufacturing:manufacturing' %}" class="dropdown-link {% if active_page == 'manufacturing' %}active{% endif %}">10 Plants & 244 Machines</a>
+              <a href="{% url 'quality:quality' %}" class="dropdown-link {% if active_page == 'quality' %}active{% endif %}">Quality & Metrology</a>
+              <a href="{% url 'customers:customers' %}" class="dropdown-link {% if active_page == 'customers' %}active{% endif %}">Customers & OEM Reach</a>
+            </div>
+          </div>
+
+          <a href="{% url 'enquiries:contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact & RFQ</a>
+        </nav>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Messages -->
+  {% if messages %}
+    <div class="container" style="margin-top: 1.5rem;">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+          {% if message.tags == 'error' %}⚠️{% else %}✅{% endif %} {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content Block -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="footer-title" style="color:var(--color-white); font-size:1.3rem;">NEWTECH AUTO COMPONENTS</h3>
+          <p style="margin-top:0.75rem; font-size:0.9rem; color:var(--color-slate-400);">
+            IATF 16949:2016 Certified Premier Tier-1 Precision Machining Partner. 10 Manufacturing Plants in Chennai & Gujarat. Monthly Production: 613,000+ Precision Components.
+          </p>
+          <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--color-accent); font-weight:600;">
+            "Challenges with World Technologies"
+          </p>
+          <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
+            <span class="badge-mini">🇺🇸 USA</span>
+            <span class="badge-mini">🇫🇮 Finland</span>
+            <span class="badge-mini">🇸🇪 Sweden</span>
+            <span class="badge-mini">🇵🇱 Poland</span>
+            <span class="badge-mini">🇷🇴 Romania</span>
+            <span class="badge-mini">🇧🇷 Brazil</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'company:about' %}">About Newtech & Milestones</a></li>
+            <li><a href="{% url 'products:product_list' %}">Products Catalog</a></li>
+            <li><a href="{% url 'manufacturing:manufacturing' %}">10 Plants & 244 Fleet</a></li>
+            <li><a href="{% url 'quality:quality' %}">Quality & ZEISS Metrology</a></li>
+            <li><a href="{% url 'customers:customers' %}">OEM Reach & Customers</a></li>
+            <li><a href="{% url 'facilities:facilities' %}">Plant Facilities Tour</a></li>
+            <li><a href="{% url 'careers:careers' %}">Careers & Openings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Group Companies</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'company:group_companies' %}"><strong>New AutoTech Industries</strong><br><small style="color:var(--color-slate-400);">Hydraulic Parts (Pistons, Covers)</small></a></li>
+            <li style="margin-top:0.5rem;"><a href="{% url 'company:group_companies' %}"><strong>New Tech Hydraulic Pvt Ltd</strong><br><small style="color:var(--color-slate-400);">Hydraulic Parts — Export Division</small></a></li>
+            <li style="margin-top:0.5rem;"><a href="{% url 'company:group_companies' %}"><strong>New Tech Auto Brakes</strong><br><small style="color:var(--color-slate-400);">Tractors Wet Braking Parts</small></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Plant Hubs & Contact</h4>
+          <p style="font-size:0.85rem; line-height:1.5; color:var(--color-slate-400); margin-bottom:0.75rem;">
+            <strong style="color:var(--color-white);">Chennai Cluster (Plants 1-9):</strong><br>
+            SIDCO Industrial Estate, Thirumudivakkam, Chennai - 600 044, TN, India.
+          </p>
+          <p style="font-size:0.85rem; line-height:1.5; color:var(--color-slate-400); margin-bottom:0.75rem;">
+            <strong style="color:var(--color-white);">Gujarat Hub (Plant 10):</strong><br>
+            Plot No. 5186, GIDC Estate, Ankleshwar, Bharuch - 393 002, Gujarat, India.
+          </p>
+          <p style="font-size:0.85rem; line-height:1.6;">
+            <strong>Phone:</strong> {{ site_settings.company_phone|default:"+91 44 2478 0000" }}<br>
+            <strong>Email:</strong> {{ site_settings.sales_email|default:"sales@newtechautocomponents.com" }}
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; {% now "Y" %} NEWTECH AUTO COMPONENTS PVT LTD. All Rights Reserved. | IATF 16949:2016 Certified
+        </div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="{% url 'core:privacy_policy' %}" style="color:var(--color-slate-400);">Privacy Policy</a>
+          <a href="{% url 'core:terms' %}" style="color:var(--color-slate-400);">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged Facility View" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle" style="color:var(--color-accent); margin-bottom:0.25rem;"></h4>
+        <p id="lightboxDesc" style="font-size:0.9rem; color:var(--color-slate-400);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Quick RFQ Action -->
+  <aside class="quick-rfq-float" aria-label="Quick Quote Request">
+    <a href="{% url 'enquiries:contact' %}" class="quick-rfq-btn" title="Request an Engineering Quote / RFQ">
+      <span class="quick-rfq-icon">⚡</span>
+      <span class="quick-rfq-text">Request RFQ</span>
+    </a>
+  </aside>
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

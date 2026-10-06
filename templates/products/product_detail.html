@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} — Technical Specifications | NEWTECH AUTO COMPONENTS{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:3rem 0 2rem 0;">
+  <div class="container">
+    <div style="font-size:0.85rem; color:var(--color-slate-400); margin-bottom:1rem;">
+      <a href="{% url 'core:home' %}" style="color:var(--color-slate-400);">Home</a> &nbsp;/&nbsp;
+      <a href="{% url 'products:product_list' %}" style="color:var(--color-slate-400);">Products</a> &nbsp;/&nbsp;
+      <a href="{% url 'products:product_list' %}?category={{ product.category.slug }}" style="color:var(--color-accent);">{{ product.category.name }}</a> &nbsp;/&nbsp;
+      <span style="color:var(--color-white);">{{ product.name }}</span>
+    </div>
+    <div style="max-width:800px;">
+      <div class="hero-tag">{{ product.category.name }} | IATF 16949:2016 Certified</div>
+      <h1 class="hero-title" style="font-size:2.4rem;">{{ product.name }}</h1>
+      <p class="hero-desc">{{ product.short_description }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:2fr 1fr; gap:3rem;" class="product-detail-grid">
+      <div>
+        {% if product.primary_image %}
+          <div style="background:var(--color-white); border:1px solid #e2e8f0; border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:2rem; text-align:center; box-shadow:var(--shadow-sm);">
+            <a href="{{ product.primary_image.url }}" class="lightbox-trigger" data-img="{{ product.primary_image.url }}" data-title="{{ product.name }}" data-desc="{{ product.short_description }}">
+              <img src="{{ product.primary_image.url }}" alt="{{ product.name }}" style="max-height:380px; width:auto; margin:0 auto; object-fit:contain; border-radius:var(--radius-md);">
+              <span style="display:inline-block; margin-top:0.75rem; font-size:0.8rem; color:var(--color-primary); font-weight:600;">🔍 Click to enlarge component view</span>
+            </a>
+          </div>
+        {% endif %}
+
+        {% if product.additional_images.all %}
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;">
+            {% for extra_img in product.additional_images.all %}
+              <a href="{{ extra_img.image.url }}" class="lightbox-trigger" data-img="{{ extra_img.image.url }}" data-title="{{ extra_img.caption|default:product.name }}" data-desc="{{ extra_img.caption }}" style="width:100px; height:80px; border:1px solid #cbd5e1; border-radius:var(--radius-sm); overflow:hidden; display:inline-block;">
+                <img src="{{ extra_img.image.url }}" alt="{{ extra_img.caption|default:product.name }}" style="width:100%; height:100%; object-fit:cover;">
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <h2 style="font-size:1.75rem; margin-bottom:1rem;">Product Overview & Capabilities</h2>
+        <p style="font-size:1.05rem; line-height:1.8; color:var(--color-slate-700); margin-bottom:2rem;">
+          {{ product.detailed_description }}
+        </p>
+
+        <!-- Technical Parameters Cards -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:2rem;">
+          {% if product.monthly_volume %}
+            <div style="background:var(--color-slate-100); padding:1.25rem; border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+              <span style="font-size:0.75rem; text-transform:uppercase; color:var(--color-slate-600); font-weight:700;">Monthly Capacity</span>
+              <h4 style="color:var(--color-navy-900); margin-top:0.25rem;">{{ product.monthly_volume }}</h4>
+            </div>
+          {% endif %}
+
+          {% if product.tier1_customer %}
+            <div style="background:var(--color-slate-100); padding:1.25rem; border-radius:var(--radius-md); border-left:4px solid var(--color-primary);">
+              <span style="font-size:0.75rem; text-transform:uppercase; color:var(--color-slate-600); font-weight:700;">Key Tier-1 Partner</span>
+              <h4 style="color:var(--color-navy-900); margin-top:0.25rem;">{{ product.tier1_customer }}</h4>
+            </div>
+          {% endif %}
+        </div>
+
+        <div style="background:var(--color-slate-100); padding:2rem; border-radius:var(--radius-lg); margin-bottom:2rem;">
+          <h3 style="color:var(--color-navy-900); margin-bottom:0.75rem;">Vehicle Platforms & Applications</h3>
+          <p style="font-size:1rem; color:var(--color-slate-800); line-height:1.7;">{{ product.applications }}</p>
+        </div>
+
+        {% if product.specifications %}
+          <div style="background:var(--color-navy-900); color:var(--color-white); padding:2rem; border-radius:var(--radius-lg); margin-bottom:2rem;">
+            <h3 style="color:var(--color-accent); margin-bottom:1rem;">Engineering & Technical Specifications</h3>
+            <p style="font-family:monospace; font-size:0.95rem; line-height:1.8; color:var(--color-slate-200); white-space:pre-wrap;">{{ product.specifications }}</p>
+          </div>
+        {% endif %}
+
+        {% if related_products %}
+          <div style="margin-top:3rem;">
+            <h3 style="margin-bottom:1.5rem;">Related Components in {{ product.category.name }}</h3>
+            <div class="card-grid">
+              {% for rp in related_products %}
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title" style="font-size:1.1rem;"><a href="{% url 'products:product_detail' slug=rp.slug %}">{{ rp.name }}</a></h4>
+                    <p class="card-text" style="font-size:0.85rem;">{{ rp.short_description }}</p>
+                    <a href="{% url 'products:product_detail' slug=rp.slug %}" class="btn btn-sm btn-outline">View Specs &rarr;</a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="form-card" style="position:sticky; top:100px;">
+          <h3 style="margin-bottom:0.5rem;">Request RFQ / Quote</h3>
+          <p style="font-size:0.9rem; color:var(--color-slate-600); margin-bottom:1.5rem;">
+            Inquire about engineering drawings, tooling development, volumes, or plant capacity for <strong>{{ product.name }}</strong>.
+          </p>
+          <a href="{% url 'enquiries:contact' %}?subject=RFQ: {{ product.name }}" class="btn btn-primary" style="width:100%; text-align:center;">
+            Submit Engineering Inquiry
+          </a>
+
+          <div style="margin-top:2rem; border-top:1px solid #e2e8f0; padding-top:1.5rem;">
+            <h4 style="font-size:0.95rem; margin-bottom:0.75rem;">Quality Assurance Highlights</h4>
+            <ul style="font-size:0.85rem; color:var(--color-slate-600); line-height:1.8;">
+              <li>✓ IATF 16949:2016 Certified</li>
+              <li>✓ 100% ZEISS 3D CMM Inspection</li>
+              <li>✓ Sub-Micron Ra 0.4 Surface Finish</li>
+              <li>✓ Full PPAP Level 3 Documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

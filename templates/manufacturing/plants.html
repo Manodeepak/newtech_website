@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Manufacturing Plants (10 Facilities) — NEWTECH AUTO COMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Multi-Location Infrastructure</div>
+    <h1 class="hero-title">10 Manufacturing Plants</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      SIDCO Industrial Estate, Thirumudivakkam, Chennai (Plants 1–9) & GIDC Estate, Ankleshwar, Gujarat (Plant 10).
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+      {% for plant in plants %}
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+              <span class="card-category">{{ plant.plant_number }}</span>
+              {% if plant.plot_no %}
+                <span class="badge-mini" style="background:rgba(2,132,199,0.1); color:var(--color-primary); font-weight:700;">{{ plant.plot_no }}</span>
+              {% endif %}
+            </div>
+            <h3 class="card-title">{{ plant.name }}</h3>
+            <p style="font-weight:600; color:var(--color-slate-700); font-size:0.85rem; margin-bottom:0.5rem;">
+              📍 {{ plant.location }}
+            </p>
+            <p class="card-text">{{ plant.description }}</p>
+
+            {% if plant.machine_fleet_summary %}
+              <div style="background:rgba(245,158,11,0.08); border-left:3px solid var(--color-accent); padding:0.6rem 0.8rem; border-radius:var(--radius-sm); font-size:0.8rem; margin-bottom:0.75rem;">
+                <strong>Fleet:</strong> {{ plant.machine_fleet_summary }}
+              </div>
+            {% endif %}
+
+            <div style="background:var(--color-slate-100); padding:0.75rem; border-radius:var(--radius-md); font-size:0.8rem; color:var(--color-slate-700);">
+              <strong>Key Operations:</strong> {{ plant.capabilities }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

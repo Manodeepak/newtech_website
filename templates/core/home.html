@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}NEWTECH AUTO COMPONENTS PVT LTD — Engineering Excellence & Manufacturing Precision{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero hero--video">
+  <video class="hero-video"
+         autoplay
+         muted
+         loop
+         playsinline
+         preload="metadata"
+         poster="{% static 'media/manufacturing-bg.jpg' %}">
+    <source src="{% static 'media/home.mp4' %}" type="video/mp4">
+  </video>
+
+  <div class="hero-video-overlay"></div>
+
+  <div class="container hero-content-wrapper">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">
+          ⚙️ Challenges with World Technologies | IATF 16949:2016 Certified
+        </div>
+        <h1 class="hero-title">
+          Precision Machining.<br>
+          <span>Automotive & Hydraulic Scale.</span>
+        </h1>
+        <p class="hero-desc">
+          Premier Tier-1 manufacturer with <strong>10 modern plants</strong> in Chennai & Gujarat, a fleet of <strong>244 high-precision machines</strong>, and a monthly capacity of <strong>613,000+ precision components</strong> for global automotive and industrial OEMs.
+        </p>
+        <div class="hero-actions">
+          <a href="{% url 'products:product_list' %}" class="btn btn-primary">
+            Explore Product Catalog &rarr;
+          </a>
+          <a href="{% url 'manufacturing:manufacturing' %}" class="btn btn-outline">
+            10 Plants & 244 Fleet
+          </a>
+          <a href="{% url 'enquiries:contact' %}" class="btn btn-outline">
+            Submit RFQ
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Database-Driven Statistics Counter Bar -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      {% for stat in statistics %}
+        <div class="stat-card">
+          <div class="stat-number {% if 'IATF' in stat.value %}stat-certification{% endif %}">
+            {{ stat.value }}
+          </div>
+          <div class="stat-title">{{ stat.title }}</div>
+          {% if stat.description %}
+            <div class="stat-desc">{{ stat.description }}</div>
+          {% endif %}
+        </div>
+      {% empty %}
+        <div class="stat-card">
+          <div class="stat-number">10</div>
+          <div class="stat-title">Manufacturing Plants</div>
+          <div class="stat-desc">Chennai & Gujarat</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">244</div>
+          <div class="stat-title">Machinery Fleet</div>
+          <div class="stat-desc">CNC, VMC, HMC, VTL</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">613K+</div>
+          <div class="stat-title">Monthly Volume</div>
+          <div class="stat-desc">Components / Month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">₹111.34</div>
+          <div class="stat-title">Cr Turnover</div>
+          <div class="stat-desc">FY 2024-25 Milestone</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Company Introduction & Core Pillars -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">About Newtech Auto Components</div>
+      <h2 class="section-title">World-Class Precision Engineering & Manufacturing</h2>
+      <p class="section-desc">
+        {{ profile.short_intro|default:"NEWTECH AUTO COMPONENTS PVT LTD is an IATF 16949:2016 certified tier-1 precision engineering company manufacturing over 613,000 components monthly for global automotive OEMs." }}
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+      <div class="feature-card">
+        <div class="feature-icon">🚗</div>
+        <h3>Automotive Components</h3>
+        <p>High-precision ductile iron steering knuckles, differential cases, and wheel hubs for passenger cars, compact SUVs, and EVs.</p>
+        <span class="feature-highlight">297,000 Knuckles / Month</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🚜</div>
+        <h3>Hydraulic Cylinders</h3>
+        <p>Critical hydraulic pistons, plungers, head end covers, cap end covers, and forged rod eyes for heavy construction equipment.</p>
+        <span class="feature-highlight">197,000 Hydraulic Parts / Month</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚙️</div>
+        <h3>Wet Braking Systems</h3>
+        <p>Oil-immersed tractor wet braking housings, reaction covers, actuator levers, and high-heat dissipation assemblies.</p>
+        <span class="feature-highlight">Specialized VMC & SPM Lines</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>Metrology & Zero Defect</h3>
+        <p>100% CMM volumetric verification and sub-micron Ra 0.4 surface roughness control powered by ZEISS 3D inspection laboratories.</p>
+        <span class="feature-highlight">IATF 16949:2016 (TÜV NORD)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OEM Vehicle Platforms Showcase -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Vehicle Platform Reach</div>
+      <h2 class="section-title">Supplying Components for Leading Automotive Platforms</h2>
+      <p class="section-desc">Newtech components power premier passenger vehicles, SUVs, commercial trucks, and electric vehicles across India and worldwide.</p>
+    </div>
+
+    <div class="vehicle-grid">
+      {% for v in vehicle_platforms %}
+        <div class="vehicle-card">
+          <div class="vehicle-tag">{{ v.type }}</div>
+          <h4 class="vehicle-name">{{ v.name }}</h4>
+          <div class="vehicle-meta">
+            <span><strong>Volume:</strong> {{ v.volume }}</span>
+            <span><strong>Tier-1:</strong> {{ v.customer }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="{% url 'customers:customers' %}" class="btn btn-outline">
+        View Complete OEM & Customer Network &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Showcase -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Precision Catalog</div>
+      <h2 class="section-title">Featured Engineered Components</h2>
+      <p class="section-desc">Multi-axis CNC, VMC, HMC, and VTL machined parts manufactured to sub-micron tolerances.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for product in featured_products %}
+        <div class="card">
+          <div class="card-body">
+            <div class="card-category">{{ product.category.name }}</div>
+            <h3 class="card-title">{{ product.name }}</h3>
+            <p class="card-text">{{ product.short_description }}</p>
+            {% if product.monthly_volume %}
+              <div class="product-volume-tag">
+                📊 Volume: {{ product.monthly_volume }}
+              </div>
+            {% endif %}
+            <div style="font-size:0.85rem; color:var(--color-slate-600); margin-bottom:1rem;">
+              <strong>Applications:</strong> {{ product.applications|truncatechars:70 }}
+            </div>
+            <a href="{% url 'products:product_detail' slug=product.slug %}" class="btn btn-sm btn-secondary" style="align-self:flex-start;">
+              Technical Specifications &rarr;
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="{% url 'products:product_list' %}" class="btn btn-primary">
+        Browse Full 6-Division Product Catalog &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Worldwide Supply & Export Destinations -->
+<section class="section" style="background:var(--color-slate-100);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Global Footprint</div>
+      <h2 class="section-title">Newtech Worldwide Supply & Export Reach</h2>
+      <p class="section-desc">Supplying precision machined automotive and hydraulic components across six key international export destinations.</p>
+    </div>
+
+    <div class="export-grid">
+      <div class="export-card">
+        <div class="export-flag">🇺🇸</div>
+        <h4>United States</h4>
+        <p>Export hydraulic components, socket housings & precision drivetrain parts</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇫🇮</div>
+        <h4>Finland</h4>
+        <p>Heavy hydraulic actuator cylinder components & mobile machinery parts</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇸🇪</div>
+        <h4>Sweden</h4>
+        <p>Commercial vehicle powertrain & hydraulic precision machined assemblies</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇵🇱</div>
+        <h4>Poland</h4>
+        <p>European automotive Tier-1 assembly lines & steering components</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇷🇴</div>
+        <h4>Romania</h4>
+        <p>Precision hydraulic cylinder parts & automotive chassis assemblies</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇧🇷</div>
+        <h4>Brazil</h4>
+        <p>South American construction equipment hydraulic cylinder components</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Group Companies Banner -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Corporate Synergies</div>
+      <h2 class="section-title">Group of Companies</h2>
+      <p class="section-desc">Specialized corporate divisions providing end-to-end manufacturing capabilities.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for group in group_companies %}
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title" style="color:var(--color-navy-900);">{{ group.name }}</h3>
+            <p class="card-text">{{ group.business_focus }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

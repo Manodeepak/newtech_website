@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ job.title }} — Career Application{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:3.5rem 0 2.5rem 0;">
+  <div class="container">
+    <div class="hero-tag">{{ job.department }}</div>
+    <h1 class="hero-title" style="font-size:2.5rem;">{{ job.title }}</h1>
+    <p class="hero-desc">
+      📍 {{ job.location }} &bull; 🎓 {{ job.qualification }} &bull; ⏱️ {{ job.experience_required }}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:3rem;">
+      <div>
+        <h2 style="font-size:1.6rem; margin-bottom:1rem;">Job Description & Scope</h2>
+        <p style="font-size:1.05rem; line-height:1.8; color:var(--color-slate-700); margin-bottom:2rem;">
+          {{ job.description }}
+        </p>
+
+        <div style="background:var(--color-slate-100); padding:2rem; border-radius:var(--radius-lg); margin-bottom:2rem;">
+          <h3 style="color:var(--color-navy-900); margin-bottom:1rem;">Key Responsibilities</h3>
+          <p style="white-space:pre-line; color:var(--color-slate-800); font-size:0.95rem;">
+            {{ job.responsibilities }}
+          </p>
+        </div>
+
+        <div style="background:var(--color-navy-800); color:var(--color-white); padding:2rem; border-radius:var(--radius-lg);">
+          <h3 style="color:var(--color-accent); margin-bottom:1rem;">Required Technical Skills</h3>
+          <p style="white-space:pre-line; color:var(--color-slate-100); font-size:0.95rem;">
+            {{ job.required_skills }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Secure Application Form -->
+      <div>
+        <div class="form-card" id="applyFormCard">
+          <h3 style="margin-bottom:1rem;">Submit Your Resume</h3>
+          
+          <form action="{% url 'careers:apply_job' job_id=job.id %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+              <label class="form-label" for="full_name">Full Name *</label>
+              <input type="text" name="full_name" id="full_name" class="form-control" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input type="email" name="email" id="email" class="form-control" required placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number *</label>
+              <input type="tel" name="phone" id="phone" class="form-control" required placeholder="+91 98765 43210">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qualification">Highest Qualification *</label>
+              <input type="text" name="qualification" id="qualification" class="form-control" required value="{{ job.qualification }}">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="experience_years">Years of Experience *</label>
+              <input type="text" name="experience_years" id="experience_years" class="form-control" required placeholder="e.g. 4 Years">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="resume">Upload Resume (PDF/DOCX, Max 10MB) *</label>
+              <input type="file" name="resume" id="resume" class="form-control" required accept=".pdf,.doc,.docx">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cover_letter">Cover Letter / Note (Optional)</label>
+              <textarea name="cover_letter" id="cover_letter" class="form-control" placeholder="Briefly describe your machining or engineering background..."></textarea>
+            </div>
+
+            <div class="form-group" style="display:flex; gap:0.5rem; align-items:flex-start;">
+              <input type="checkbox" name="consent_agreed" id="consent_agreed" required style="margin-top:0.3rem;">
+              <label for="consent_agreed" style="font-size:0.85rem; color:var(--color-slate-600);">
+                I consent to Newtech Autocomponents processing my personal information for recruitment purposes.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">
+              Submit Application
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

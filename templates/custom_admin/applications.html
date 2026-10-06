@@ -1,0 +1,66 @@
+{% extends 'custom_admin/base_admin.html' %}
+
+{% block title %}Manage Job Applications — CMS Admin{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+  <div>
+    <h1 style="color:#fff; font-size:1.75rem; margin:0;">Job Applications Received</h1>
+    <p style="color:#94a3b8; font-size:0.9rem; margin-top:0.25rem;">Review applicant documents and track HR hiring status.</p>
+  </div>
+</div>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Applicant</th>
+      <th>Applied Position</th>
+      <th>Experience & Qual.</th>
+      <th>Resume File</th>
+      <th>Status</th>
+      <th>Update Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+      <tr>
+        <td>
+          <strong>{{ app.full_name }}</strong><br>
+          <small style="color:#38bdf8;">{{ app.email }}</small><br>
+          <small style="color:#94a3b8;">📞 {{ app.phone }}</small>
+        </td>
+        <td><strong style="color:#f59e0b;">{{ app.job_opening.title }}</strong></td>
+        <td>{{ app.experience_years }}<br><small style="color:#94a3b8;">{{ app.qualification }}</small></td>
+        <td>
+          {% if app.resume %}
+            <a href="{{ app.resume.url }}" target="_blank" style="color:#38bdf8; text-decoration:underline;">📥 Download Resume</a>
+          {% else %}
+            No file
+          {% endif %}
+        </td>
+        <td>
+          <span class="badge-status {% if app.status == 'PENDING' %}badge-new{% else %}badge-done{% endif %}">
+            {{ app.get_status_display }}
+          </span>
+        </td>
+        <td>
+          <form action="{% url 'custom_admin:application_status' pk=app.id %}" method="POST" style="display:flex; gap:0.5rem; flex-direction:column;">
+            {% csrf_token %}
+            <select name="status" style="background:#0f172a; color:#fff; padding:0.3rem; border-radius:4px; border:1px solid #334155; font-size:0.8rem;">
+              <option value="PENDING" {% if app.status == 'PENDING' %}selected{% endif %}>Pending Review</option>
+              <option value="REVIEWED" {% if app.status == 'REVIEWED' %}selected{% endif %}>Reviewed</option>
+              <option value="SHORTLISTED" {% if app.status == 'SHORTLISTED' %}selected{% endif %}>Shortlisted</option>
+              <option value="REJECTED" {% if app.status == 'REJECTED' %}selected{% endif %}>Rejected</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-secondary">Save Status</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6" style="text-align:center; color:#94a3b8; padding:2rem;">No job applications submitted yet.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

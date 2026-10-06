@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Careers & Job Openings — NEWTECH AUTOCOMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Join Our Engineering Team</div>
+    <h1 class="hero-title">Careers at Newtech Autocomponents</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Build your career with an IATF 16949 certified leader in automotive component manufacturing.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Opportunities</div>
+      <h2 class="section-title">Current Job Openings</h2>
+    </div>
+
+    <!-- Department Filters -->
+    {% if departments %}
+      <div class="filter-bar" style="margin-bottom:2.5rem;">
+        <a href="{% url 'careers:careers' %}" class="filter-btn {% if not selected_department %}active{% endif %}">
+          All Departments
+        </a>
+        {% for dept in departments %}
+          {% if dept %}
+            <a href="{% url 'careers:careers' %}?department={{ dept }}" class="filter-btn {% if selected_department == dept %}active{% endif %}">
+              {{ dept }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div style="display:flex; flex-direction:column; gap:1.5rem; max-width:950px; margin:0 auto;">
+      {% for job in openings %}
+        <div style="background:var(--color-white); border-radius:var(--radius-lg); border:1px solid #e2e8f0; padding:2rem; box-shadow:var(--shadow-sm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
+          <div>
+            <span style="display:inline-block; background:rgba(2,132,199,0.1); color:var(--color-primary); font-size:0.8rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:4px; margin-bottom:0.5rem;">
+              {{ job.department }}
+            </span>
+            <h3 style="font-size:1.35rem; margin-bottom:0.5rem;">{{ job.title }}</h3>
+            <div style="font-size:0.9rem; color:var(--color-slate-600); display:flex; gap:1.5rem; flex-wrap:wrap;">
+              <span>📍 {{ job.location }}</span>
+              <span>💼 {{ job.get_employment_type_display }}</span>
+              <span>🎓 {{ job.qualification }}</span>
+              <span>⏱️ {{ job.experience_required }}</span>
+            </div>
+          </div>
+
+          <div>
+            <a href="{% url 'careers:job_detail' slug=job.slug %}" class="btn btn-primary">
+              View Details & Apply
+            </a>
+          </div>
+        </div>
+      {% empty %}
+        <div style="text-align:center; padding:3rem; background:var(--color-white); border-radius:var(--radius-lg);">
+          <h3>There are currently no active job openings available.</h3>
+          <p style="color:var(--color-slate-600); margin-top:0.5rem;">Check back soon for new career postings in machining and quality engineering.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

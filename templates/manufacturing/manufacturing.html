@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}10 Plants & 244 Machine Fleet — NEWTECH AUTO COMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Industrial Scale & Infrastructure | IATF 16949:2016</div>
+    <h1 class="hero-title">10 Manufacturing Plants & 244 Machine Fleet</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Advanced multi-plant manufacturing footprint across Chennai and Gujarat with a monthly production volume of 613,000+ precision components.
+    </p>
+  </div>
+</section>
+
+<!-- 10 Plants Overview Grid -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Plant Network (10 Operating Facilities)</div>
+      <h2 class="section-title">Multi-Location Manufacturing Infrastructure</h2>
+      <p class="section-desc">Plants 1–9 located at SIDCO Industrial Estate, Thirumudivakkam, Chennai + Plant 10 located at GIDC Estate, Ankleshwar, Gujarat.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for plant in plants %}
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+              <span class="card-category">{{ plant.plant_number }}</span>
+              {% if plant.plot_no %}
+                <span class="badge-mini" style="background:rgba(2,132,199,0.1); color:var(--color-primary); font-weight:700;">{{ plant.plot_no }}</span>
+              {% endif %}
+            </div>
+            <h3 class="card-title">{{ plant.name }}</h3>
+            <p style="font-weight:600; color:var(--color-slate-700); font-size:0.85rem; margin-bottom:0.5rem;">
+              📍 {{ plant.location }}
+            </p>
+            <p class="card-text">{{ plant.description }}</p>
+
+            {% if plant.machine_fleet_summary %}
+              <div style="background:rgba(245,158,11,0.08); border-left:3px solid var(--color-accent); padding:0.6rem 0.8rem; border-radius:var(--radius-sm); font-size:0.8rem; margin-bottom:0.75rem;">
+                <strong>Fleet:</strong> {{ plant.machine_fleet_summary }}
+              </div>
+            {% endif %}
+
+            <div style="background:var(--color-slate-100); padding:0.75rem; border-radius:var(--radius-md); font-size:0.8rem; color:var(--color-slate-700);">
+              <strong>Key Operations:</strong> {{ plant.capabilities }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 244 Machine Strength Fleet Matrix -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Machinery Fleet (244 High-Precision Machines)</div>
+      <h2 class="section-title">Plant-Wise Machine Strength Matrix</h2>
+      <p class="section-desc">Comprehensive battery of CNC turning, VMC milling, VTL turning, HMC boring, grinding, and special purpose machinery.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Plant Facility</th>
+            <th>CNC Turning</th>
+            <th>VTL (Lathes)</th>
+            <th>VMC (Milling)</th>
+            <th>CGM (Grinding)</th>
+            <th>SPM (Multi-Axis)</th>
+            <th>HMC (Horizontal)</th>
+            <th>Total Machines</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in machine_matrix %}
+            <tr>
+              <td><strong>{{ row.plant }}</strong></td>
+              <td>{{ row.cnc }}</td>
+              <td>{{ row.vtl }}</td>
+              <td>{{ row.vmc }}</td>
+              <td>{{ row.cgm }}</td>
+              <td>{{ row.spm }}</td>
+              <td>{{ row.hmc }}</td>
+              <td><strong style="color:var(--color-accent);">{{ row.total }}</strong></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr style="background:rgba(245, 158, 11, 0.15); font-weight:700; color:var(--color-white);">
+            <td>TOTAL FLEET</td>
+            <td>81</td>
+            <td>35</td>
+            <td>115</td>
+            <td>4</td>
+            <td>4</td>
+            <td>5</td>
+            <td style="color:var(--color-accent); font-size:1.1rem;">244 Units</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Special Purpose Machines Showcase -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Advanced Technology</div>
+      <h2 class="section-title">Special Purpose & Automated Machining Systems</h2>
+      <p class="section-desc">Specialized twin-pallet HMCs, automated dual-station laser welding, and automated ultrasonic washing cells.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for machine in special_machines %}
+        <div class="card" style="border-top:4px solid var(--color-primary);">
+          <div class="card-body">
+            <span class="card-category">{{ machine.category.name }} Specialized Line</span>
+            <h3 class="card-title">{{ machine.name }}</h3>
+            <p class="card-text">{{ machine.technical_specs }}</p>
+            <div style="background:var(--color-slate-100); padding:0.6rem 0.8rem; border-radius:var(--radius-sm); font-size:0.85rem; color:var(--color-navy-900); font-weight:600;">
+              📍 {{ machine.count_note }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Major Production Volumes -->
+<section class="section" style="background:var(--color-slate-100);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Production Capacity</div>
+      <h2 class="section-title">Major Production Volume (613,000 Parts / Month)</h2>
+      <p class="section-desc">Over 7.35 Million precision machined components manufactured annually across automotive and hydraulic divisions.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="data-table data-table-light">
+        <thead>
+          <tr>
+            <th>Component Family</th>
+            <th>Primary OEM / Tier-1 Customers</th>
+            <th>Monthly Volume (Nos)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for vol in production_volume_summary %}
+            <tr>
+              <td><strong>{{ vol.part }}</strong></td>
+              <td>{{ vol.customer }}</td>
+              <td><span class="volume-badge">{{ vol.volume }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr style="background:#e2e8f0; font-weight:700; font-size:1.05rem;">
+            <td colspan="2">TOTAL MONTHLY VOLUME</td>
+            <td style="color:var(--color-primary); font-size:1.15rem;">613,000 Components / Month</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

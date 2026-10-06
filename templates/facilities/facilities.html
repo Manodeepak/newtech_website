@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Facilities & Interactive Gallery — NEWTECH AUTOCOMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Virtual Infrastructure Tour</div>
+    <h1 class="hero-title">Plant Facilities & Photo Gallery</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Take an interactive visual tour across our machining shop floors, metrology laboratories, and administration blocks.
+    </p>
+  </div>
+</section>
+
+<!-- Facility Areas Overview -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Plant Infrastructure</div>
+      <h2 class="section-title">Key Facility Zones</h2>
+    </div>
+
+    <div class="card-grid" style="margin-bottom:4rem;">
+      {% for area in facility_areas %}
+        <div class="card">
+          {% if area.cover_image %}
+            <div class="card-image" style="position:relative; overflow:hidden;">
+              <a href="{{ area.cover_image.url }}" class="lightbox-trigger" data-img="{{ area.cover_image.url }}" data-title="{{ area.name }}" data-desc="{{ area.description }}">
+                <img src="{{ area.cover_image.url }}" alt="{{ area.name }}" loading="lazy">
+              </a>
+            </div>
+          {% else %}
+            <div class="card-image" style="background:var(--color-navy-900); height:200px; display:flex; align-items:center; justify-content:center; color:var(--color-accent);">
+              <span style="font-size:3.5rem;">🏢</span>
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h3 class="card-title">{{ area.name }}</h3>
+            <p class="card-text">{{ area.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="section-header">
+      <div class="section-subtitle">Photo Gallery</div>
+      <h2 class="section-title">Interactive Plant Showcase</h2>
+    </div>
+
+    <div class="filter-bar">
+      <a href="{% url 'facilities:facilities' %}" class="filter-btn {% if not selected_category %}active{% endif %}">
+        All Photos
+      </a>
+      {% for code, label in categories %}
+        <a href="{% url 'facilities:facilities' %}?cat={{ code }}" class="filter-btn {% if selected_category == code %}active{% endif %}">
+          {{ label }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="card-grid">
+      {% for item in gallery_items %}
+        <div class="card">
+          <div class="card-image" style="position:relative; overflow:hidden;">
+            {% if item.image_url %}
+              <a href="{{ item.image_url }}" class="lightbox-trigger" data-img="{{ item.image_url }}" data-title="{{ item.title }}" data-desc="{{ item.description }}">
+                <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+              </a>
+            {% else %}
+              <div style="font-size:3rem; color:var(--color-slate-400); display:flex; align-items:center; justify-content:center; height:200px;">🏭</div>
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <span class="card-category">{{ item.category_label }}</span>
+            <h3 class="card-title">{{ item.title }}</h3>
+            <p class="card-text">{{ item.description }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <div style="grid-column:1 / -1; text-align:center; padding:3rem; background:var(--color-white); border-radius:var(--radius-lg);">
+          <h3>No gallery images available for this filter.</h3>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

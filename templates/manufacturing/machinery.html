@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}244 Machine Fleet & Technology — NEWTECH AUTO COMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Precision Machining Fleet (244 Machines)</div>
+    <h1 class="hero-title">Machinery & Technology</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Advanced fleet of CNC Turning, Vertical Machining Centers (VMC), Vertical Turning Lathes (VTL), and Horizontal Machining Centers (HMC).
+    </p>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="equipment-grid">
+      {% for mc in categories %}
+        <div class="equipment-card">
+          <div style="font-size:2rem; color:var(--color-accent); margin-bottom:0.5rem;">⚙️</div>
+          <h4>{{ mc.name }}</h4>
+          <p style="font-size:0.9rem; color:var(--color-slate-400); margin-bottom:1rem;">{{ mc.description }}</p>
+          {% for machine in mc.machines.all %}
+            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:0.5rem; margin-top:0.5rem; font-size:0.85rem; color:var(--color-slate-100);">
+              • {{ machine.name }} <em>({{ machine.count_note }})</em>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

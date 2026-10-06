@@ -1,0 +1,69 @@
+{% extends 'custom_admin/base_admin.html' %}
+
+{% block title %}Manage Inquiries — CMS Admin{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+  <div>
+    <h1 style="color:#fff; font-size:1.75rem; margin:0;">Contact Inquiries Pipeline</h1>
+    <p style="color:#94a3b8; font-size:0.9rem; margin-top:0.25rem;">View and update incoming RFQs and general business inquiries.</p>
+  </div>
+</div>
+
+<div style="display:flex; gap:1rem; margin-bottom:1.5rem;">
+  <a href="{% url 'custom_admin:enquiries' %}" class="filter-btn {% if not selected_status %}active{% endif %}">All</a>
+  <a href="{% url 'custom_admin:enquiries' %}?status=NEW" class="filter-btn {% if selected_status == 'NEW' %}active{% endif %}">New Unread</a>
+  <a href="{% url 'custom_admin:enquiries' %}?status=REPLIED" class="filter-btn {% if selected_status == 'REPLIED' %}active{% endif %}">Replied</a>
+</div>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Date</th>
+      <th>Contact Info</th>
+      <th>Subject & Message</th>
+      <th>Current Status</th>
+      <th>Update Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for enq in enquiries %}
+      <tr>
+        <td>#{{ enq.id }}</td>
+        <td>{{ enq.created_at|date:"d M Y H:i" }}</td>
+        <td>
+          <strong>{{ enq.name }}</strong><br>
+          <small style="color:#38bdf8;">{{ enq.email }}</small><br>
+          <small style="color:#94a3b8;">📞 {{ enq.phone }}</small>
+        </td>
+        <td>
+          <strong style="color:#f59e0b;">{{ enq.subject }}</strong>
+          <p style="color:#cbd5e1; font-size:0.85rem; margin-top:0.3rem;">{{ enq.message }}</p>
+        </td>
+        <td>
+          <span class="badge-status {% if enq.status == 'NEW' %}badge-new{% else %}badge-done{% endif %}">
+            {{ enq.get_status_display }}
+          </span>
+        </td>
+        <td>
+          <form action="{% url 'custom_admin:enquiry_status' pk=enq.id %}" method="POST" style="display:flex; gap:0.5rem; flex-direction:column;">
+            {% csrf_token %}
+            <select name="status" style="background:#0f172a; color:#fff; padding:0.3rem; border-radius:4px; border:1px solid #334155; font-size:0.8rem;">
+              <option value="NEW" {% if enq.status == 'NEW' %}selected{% endif %}>New</option>
+              <option value="READ" {% if enq.status == 'READ' %}selected{% endif %}>Read</option>
+              <option value="REPLIED" {% if enq.status == 'REPLIED' %}selected{% endif %}>Replied</option>
+              <option value="ARCHIVED" {% if enq.status == 'ARCHIVED' %}selected{% endif %}>Archived</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-secondary">Update</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6" style="text-align:center; color:#94a3b8; padding:2rem;">No inquiries found.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

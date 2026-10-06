@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Products Catalog — NEWTECH AUTOCOMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">IATF 16949:2016 Certified Machined Components</div>
+    <h1 class="hero-title">Product Catalog & Divisions</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      High-precision machined automotive braking parts, steering knuckles, differential housings, hydraulic cylinders, and wet braking systems.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Search and Filter Bar -->
+    <div style="background:var(--color-white); padding:1.25rem 1.5rem; border-radius:var(--radius-lg); border:1px solid #e2e8f0; margin-bottom:2rem; box-shadow:var(--shadow-sm);">
+      <form action="{% url 'products:product_list' %}" method="GET" style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem;">
+        {% if selected_category %}
+          <input type="hidden" name="category" value="{{ selected_category.slug }}">
+        {% endif %}
+        <div style="flex:1; min-width:240px; position:relative;">
+          <input type="text" name="q" value="{{ search_query }}" placeholder="Search by component name, OEM platform (e.g. Creta, Thar, Seltos), customer..." class="form-control" style="padding-left:2.5rem;">
+          <span style="position:absolute; left:0.85rem; top:50%; transform:translateY(-50%); color:var(--color-slate-400); font-size:1.1rem;">🔍</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="padding:0.75rem 1.5rem;">Search Catalog</button>
+        {% if search_query or selected_category %}
+          <a href="{% url 'products:product_list' %}" class="btn btn-outline" style="padding:0.75rem 1.25rem;">Clear All</a>
+        {% endif %}
+      </form>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-bar" style="margin-bottom:0; justify-content:flex-start;">
+        <a href="{% url 'products:product_list' %}{% if search_query %}?q={{ search_query }}{% endif %}" class="filter-btn {% if not selected_category %}active{% endif %}">
+          All Divisions ({{ total_active_count|default:"6" }})
+        </a>
+        {% for cat in categories %}
+          <a href="{% url 'products:product_list' %}?category={{ cat.slug }}{% if search_query %}&q={{ search_query }}{% endif %}" class="filter-btn {% if selected_category and selected_category.slug == cat.slug %}active{% endif %}">
+            {{ cat.name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Results Count Bar -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.5rem;">
+      <div style="font-size:0.95rem; color:var(--color-slate-600);">
+        Showing <strong>{{ products|length }}</strong> {% if products|length == 1 %}component{% else %}precision components{% endif %}
+        {% if selected_category %}in <strong>{{ selected_category.name }}</strong>{% endif %}
+        {% if search_query %}matching "<strong>{{ search_query }}</strong>"{% endif %}
+      </div>
+    </div>
+
+    <!-- Product Cards Grid -->
+    <div class="card-grid">
+      {% for product in products %}
+        <div class="card">
+          {% if product.primary_image %}
+            <div class="card-image" style="height:190px; overflow:hidden; background:#f8fafc; display:flex; align-items:center; justify-content:center; border-bottom:1px solid #e2e8f0;">
+              <img src="{{ product.primary_image.url }}" alt="{{ product.name }}" style="max-height:100%; max-width:100%; object-fit:contain;" loading="lazy">
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <div class="card-category">{{ product.category.name }}</div>
+            <h3 class="card-title"><a href="{% url 'products:product_detail' slug=product.slug %}">{{ product.name }}</a></h3>
+            <p class="card-text">{{ product.short_description }}</p>
+
+            {% if product.monthly_volume %}
+              <div class="product-volume-tag">
+                📊 Volume: {{ product.monthly_volume }}
+              </div>
+            {% endif %}
+
+            {% if product.oem_platforms %}
+              <div style="font-size:0.8rem; color:var(--color-slate-700); background:var(--color-slate-100); padding:0.4rem 0.6rem; border-radius:var(--radius-sm); margin-bottom:0.75rem;">
+                <strong>Platforms:</strong> {{ product.oem_platforms|truncatechars:65 }}
+              </div>
+            {% endif %}
+
+            {% if product.tier1_customer %}
+              <div style="font-size:0.75rem; color:var(--color-primary); font-weight:700; margin-bottom:1rem;">
+                Tier-1 Partner: {{ product.tier1_customer }}
+              </div>
+            {% endif %}
+
+            <div style="margin-top:auto; padding-top:0.5rem; display:flex; gap:0.5rem;">
+              <a href="{% url 'products:product_detail' slug=product.slug %}" class="btn btn-sm btn-secondary" style="flex:1; text-align:center;">
+                Technical Specs &rarr;
+              </a>
+              <a href="{% url 'enquiries:contact' %}?subject=RFQ: {{ product.name }}" class="btn btn-sm btn-outline" style="font-size:0.8rem;" title="Request Quote">
+                RFQ
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div style="grid-column: 1 / -1; text-align:center; padding:3.5rem; background:var(--color-white); border-radius:var(--radius-lg); border:1px solid #e2e8f0;">
+          <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
+          <h3 style="margin-bottom:0.5rem;">No precision components found.</h3>
+          <p style="color:var(--color-slate-600); max-width:500px; margin:0 auto 1.5rem auto;">
+            We couldn't find any products matching your search criteria. Try using broader keywords or explore all divisions.
+          </p>
+          <a href="{% url 'products:product_list' %}" class="btn btn-primary">View All Products</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

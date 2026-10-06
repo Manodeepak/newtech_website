@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact & RFQ Inquiries — NEWTECH AUTOCOMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Get In Touch</div>
+    <h1 class="hero-title">Contact & Engineering Inquiries</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Connect with our sales and technical engineering team for component manufacturing RFQs and plant visits.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Contact Info Cards -->
+      <div>
+        <h2 style="font-size:1.75rem; margin-bottom:1.5rem;">Corporate Headquarters & Hubs</h2>
+        
+        <div style="background:var(--color-navy-900); color:var(--color-white); padding:2rem; border-radius:var(--radius-lg); margin-bottom:1.5rem; border-left:4px solid var(--color-accent);">
+          <h3 style="color:var(--color-accent); font-size:1.2rem; margin-bottom:0.5rem;">Chennai Cluster (Plants 1 - 9)</h3>
+          <p style="color:var(--color-slate-400); font-size:0.95rem; line-height:1.7;">
+            📍 SIDCO Industrial Estate,<br>
+            Thirumudivakkam, Chennai - 600 044,<br>
+            Tamil Nadu, India.
+          </p>
+          <div style="margin-top:1rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; font-size:0.9rem;">
+            <strong>Phone:</strong> {{ site_settings.company_phone|default:"+91 44 2478 0000" }}<br>
+            <strong>Email:</strong> {{ site_settings.company_email|default:"info@newtechautocomponents.com" }}<br>
+            <strong>Sales RFQ:</strong> {{ site_settings.sales_email|default:"sales@newtechautocomponents.com" }}
+          </div>
+        </div>
+
+        <div style="background:var(--color-navy-800); color:var(--color-white); padding:1.75rem; border-radius:var(--radius-lg); margin-bottom:1.5rem; border-left:4px solid var(--color-primary);">
+          <h3 style="color:var(--color-primary); font-size:1.15rem; margin-bottom:0.5rem;">Gujarat Hub (Plant 10)</h3>
+          <p style="color:var(--color-slate-400); font-size:0.9rem; line-height:1.6;">
+            📍 Plot No. 5186, GIDC Estate,<br>
+            Ankleshwar, Bharuch - 393 002, Gujarat, India.
+          </p>
+          <p style="font-size:0.85rem; color:var(--color-slate-400); margin-top:0.5rem;">
+            Regional OEM supply facility supporting Western India automotive and industrial corridors.
+          </p>
+        </div>
+
+        <h3 style="font-size:1.3rem; margin-bottom:1rem;">10-Plant Operating Network</h3>
+        <div style="display:flex; flex-direction:column; gap:0.75rem; max-height:400px; overflow-y:auto; padding-right:0.5rem;">
+          {% for plant in plants %}
+            <div style="background:var(--color-white); padding:1rem; border-radius:var(--radius-md); border:1px solid #e2e8f0; font-size:0.85rem;">
+              <div style="display:flex; justify-content:space-between;">
+                <strong style="color:var(--color-primary);">{{ plant.plant_number }} — {{ plant.name }}</strong>
+                {% if plant.plot_no %}
+                  <span style="background:rgba(2,132,199,0.1); color:var(--color-primary); padding:0.1rem 0.4rem; border-radius:3px; font-weight:700;">{{ plant.plot_no }}</span>
+                {% endif %}
+              </div>
+              <span style="color:var(--color-slate-600); display:block; margin-top:0.25rem;">📍 {{ plant.location }}</span>
+              <span style="color:var(--color-slate-500); font-size:0.8rem; display:block; margin-top:0.25rem;">{{ plant.capabilities|truncatechars:60 }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Contact Inquiry Form -->
+      <div>
+        <div class="form-card">
+          <h2 style="font-size:1.6rem; margin-bottom:0.5rem;">Send an Inquiry</h2>
+          <p style="color:var(--color-slate-600); font-size:0.9rem; margin-bottom:1.5rem;">
+            Fill out the form below to reach our sales, quality, or corporate management department.
+          </p>
+
+          <form action="{% url 'enquiries:contact' %}" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <label class="form-label" for="name">Your Name *</label>
+              <input type="text" name="name" id="name" class="form-control" required value="{{ form_data.name|default:'' }}" placeholder="Full Name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="company_name">Company / OEM Name</label>
+              <input type="text" name="company_name" id="company_name" class="form-control" value="{{ form_data.company_name|default:'' }}" placeholder="Company Name Ltd">
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <input type="email" name="email" id="email" class="form-control" required value="{{ form_data.email|default:'' }}" placeholder="name@company.com">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number *</label>
+                <input type="tel" name="phone" id="phone" class="form-control" required value="{{ form_data.phone|default:'' }}" placeholder="+91 98765 43210">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Inquiry Subject / RFQ *</label>
+              <input type="text" name="subject" id="subject" class="form-control" required value="{{ form_data.subject|default:'' }}" placeholder="e.g., RFQ for Machined Braking Components">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Detailed Message *</label>
+              <textarea name="message" id="message" class="form-control" required placeholder="Specify estimated monthly volume, material grade, and component requirements...">{{ form_data.message|default:'' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Group Companies — NEWTECH AUTO COMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">Corporate Synergies & Divisions</div>
+    <h1 class="hero-title">Our Group of Companies</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Three specialized manufacturing divisions delivering focused expertise across automotive parts, export hydraulic components, and agricultural tractor wet braking.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+      {% for g in groups %}
+        <div class="card" style="border-top:4px solid var(--color-primary);">
+          <div class="card-body">
+            <div class="card-category">Specialized Division {{ forloop.counter }}</div>
+            <h3 class="card-title" style="color:var(--color-navy-900);">{{ g.name }}</h3>
+            <p style="color:var(--color-primary); font-weight:600; font-size:0.95rem; margin-bottom:1rem;">
+              {{ g.business_focus }}
+            </p>
+            <p class="card-text">
+              Equipped with dedicated CNC and VMC batteries, specialized tooling fixtures, and rigorous inspection systems to fulfill large-scale OEM orders.
+            </p>
+            <a href="{% url 'enquiries:contact' %}?subject=Inquiry for {{ g.name }}" class="btn btn-sm btn-outline" style="margin-top:1rem; align-self:flex-start;">
+              Send Inquiry &rarr;
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

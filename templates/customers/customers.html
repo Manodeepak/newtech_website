@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}Customers & OEM Vehicle Platforms — NEWTECH AUTO COMPONENTS PVT LTD{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 0 3rem 0;">
+  <div class="container" style="text-align:center;">
+    <div class="hero-tag">OEM & Tier-1 Partnerships | Global Export Reach</div>
+    <h1 class="hero-title">Customers & Vehicle Platforms</h1>
+    <p class="hero-desc" style="margin:0 auto;">
+      Supplying critical precision machined components to global automotive OEMs, Tier-1 system leaders, and heavy hydraulic equipment manufacturers.
+    </p>
+  </div>
+</section>
+
+<!-- OEM Vehicle Platforms Matrix -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Vehicle Platform Matrix</div>
+      <h2 class="section-title">Automotive OEM Platforms Powered by Newtech</h2>
+      <p class="section-desc">Critical steering knuckles, differential carriers, and chassis components supplied directly or via Tier-1 partners.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="data-table data-table-light">
+        <thead>
+          <tr>
+            <th>Vehicle / Platform Model</th>
+            <th>OEM Brand</th>
+            <th>Tier-1 Partner</th>
+            <th>Component Family</th>
+            <th>Monthly Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in oem_vehicle_matrix %}
+            <tr>
+              <td><strong style="color:var(--color-navy-900);">{{ row.model }}</strong></td>
+              <td><span class="badge-mini" style="background:#e0f2fe; color:#0369a1;">{{ row.oem }}</span></td>
+              <td>{{ row.tier1 }}</td>
+              <td>{{ row.part }}</td>
+              <td><span class="volume-badge">{{ row.volume }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Business Ratio Distribution (Automobile vs Hydraulic) -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Revenue & Business Share</div>
+      <h2 class="section-title">Customer Business Ratio (FY 2024-25)</h2>
+      <p class="section-desc">Diversified portfolio across premier automotive Tier-1s and heavy hydraulic equipment manufacturers.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
+      <!-- Automobile Share Card -->
+      <div style="background:var(--color-navy-800); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:2rem;">
+        <h3 style="color:var(--color-accent); font-size:1.3rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+          🚗 Automobile Parts Share (2024-25)
+        </h3>
+        <p style="color:var(--color-slate-400); font-size:0.85rem; margin-bottom:1.5rem;">Steering Knuckles, Diffcases, Wheel Hubs & Shift Levers</p>
+        
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          {% for r in auto_ratios %}
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.4rem;">
+              <span style="color:var(--color-white); font-size:0.9rem;">{{ r.name }}</span>
+              <strong style="color:var(--color-accent); font-size:0.95rem;">{{ r.pct }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Hydraulic Share Card -->
+      <div style="background:var(--color-navy-800); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:2rem;">
+        <h3 style="color:var(--color-primary); font-size:1.3rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+          🚜 Hydraulic Parts Share (2024-25)
+        </h3>
+        <p style="color:var(--color-slate-400); font-size:0.85rem; margin-bottom:1.5rem;">Cylinder Pistons, Plungers, End Covers, Rod Eyes & Manifolds</p>
+        
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          {% for r in hydraulic_ratios %}
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.4rem;">
+              <span style="color:var(--color-white); font-size:0.9rem;">{{ r.name }}</span>
+              <strong style="color:#38bdf8; font-size:0.95rem;">{{ r.pct }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Worldwide Export Presence -->
+<section class="section" style="background:var(--color-slate-100);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Global Market Presence</div>
+      <h2 class="section-title">Direct Worldwide Supply Network</h2>
+      <p class="section-desc">Reliable international supply lines supporting global manufacturing operations in 6 countries.</p>
+    </div>
+
+    <div class="export-grid">
+      <div class="export-card">
+        <div class="export-flag">🇺🇸</div>
+        <h4>United States</h4>
+        <p>Export hydraulic parts, steering socket housings & precision drivetrain parts</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇫🇮</div>
+        <h4>Finland</h4>
+        <p>Heavy hydraulic actuator cylinder components & mobile machinery parts</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇸🇪</div>
+        <h4>Sweden</h4>
+        <p>Commercial vehicle powertrain & hydraulic precision machined assemblies</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇵🇱</div>
+        <h4>Poland</h4>
+        <p>European automotive Tier-1 assembly lines & steering components</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇷🇴</div>
+        <h4>Romania</h4>
+        <p>Precision hydraulic cylinder parts & automotive chassis assemblies</p>
+      </div>
+      <div class="export-card">
+        <div class="export-flag">🇧🇷</div>
+        <h4>Brazil</h4>
+        <p>South American construction equipment hydraulic cylinder components</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Approved Customer Directory -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-subtitle">Client Directory</div>
+      <h2 class="section-title">Approved Customer Network</h2>
+    </div>
+
+    <!-- Industry Filters -->
+    <div class="filter-bar">
+      <a href="{% url 'customers:customers' %}" class="filter-btn {% if not selected_industry %}active{% endif %}">
+        All Industries
+      </a>
+      {% for code, label in industry_choices %}
+        <a href="{% url 'customers:customers' %}?type={{ code }}" class="filter-btn {% if selected_industry == code %}active{% endif %}">
+          {{ label }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Approved Customers Grid -->
+    <div class="card-grid">
+      {% for cust in customers %}
+        <div class="card">
+          <div class="card-body">
+            <span class="card-category">{{ cust.get_industry_type_display }}</span>
+            <h3 class="card-title">{{ cust.name }}</h3>
+            <p class="card-text">{{ cust.description }}</p>
+            {% if cust.key_platforms %}
+              <div style="background:var(--color-slate-100); padding:0.5rem 0.75rem; border-radius:var(--radius-sm); font-size:0.8rem; margin-top:0.5rem;">
+                <strong>Platforms:</strong> {{ cust.key_platforms }}
+              </div>
+            {% endif %}
+            {% if cust.business_share %}
+              <div style="margin-top:0.5rem; font-size:0.8rem; color:var(--color-primary); font-weight:700;">
+                Share: {{ cust.business_share }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <div style="grid-column:1 / -1; text-align:center; padding:3rem; background:var(--color-white); border-radius:var(--radius-lg);">
+          <h3>No approved customer listings found in this category.</h3>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
