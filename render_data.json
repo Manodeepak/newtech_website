@@ -1,0 +1,1142 @@
+[
+{
+  "model": "core.websitesetting",
+  "pk": 1,
+  "fields": {
+    "key": "company_address",
+    "value": "SIDCO Industrial Estate, Thirumudivakkam, Chennai - 600 044, Tamil Nadu, India",
+    "description": null,
+    "updated_at": "2026-08-07T04:51:43.410Z"
+  }
+},
+{
+  "model": "core.websitesetting",
+  "pk": 2,
+  "fields": {
+    "key": "company_phone",
+    "value": "+91 44 2478 0000 / +91 44 2478 1111",
+    "description": null,
+    "updated_at": "2026-08-07T04:51:43.436Z"
+  }
+},
+{
+  "model": "core.websitesetting",
+  "pk": 3,
+  "fields": {
+    "key": "company_email",
+    "value": "info@newtechautocomponents.com",
+    "description": null,
+    "updated_at": "2026-08-07T04:51:43.462Z"
+  }
+},
+{
+  "model": "core.websitesetting",
+  "pk": 4,
+  "fields": {
+    "key": "sales_email",
+    "value": "sales@newtechautocomponents.com",
+    "description": null,
+    "updated_at": "2026-08-07T04:51:43.489Z"
+  }
+},
+{
+  "model": "core.websitesetting",
+  "pk": 5,
+  "fields": {
+    "key": "working_hours",
+    "value": "Monday - Saturday: 8:30 AM - 5:30 PM (24/7 Plant Operations)",
+    "description": null,
+    "updated_at": "2026-08-07T04:51:43.515Z"
+  }
+},
+{
+  "model": "core.websitesetting",
+  "pk": 6,
+  "fields": {
+    "key": "google_maps_url",
+    "value": "https://maps.google.com/?q=Thirumudivakkam+Industrial+Estate",
+    "description": null,
+    "updated_at": "2026-08-07T04:51:43.543Z"
+  }
+},
+{
+  "model": "company.companyprofile",
+  "pk": 1,
+  "fields": {
+    "name": "NEWTECH AUTOCOMPONENTS PVT LTD",
+    "tagline": "Challenges with World Technologies",
+    "certification_label": "IATF 16949:2016 Certified Company",
+    "short_intro": "NEWTECH AUTOCOMPONENTS PVT LTD is an IATF 16949:2016 certified premier manufacturer of high-precision machined components for automotive braking parts, knuckles, differential units, and heavy construction equipment hydraulic cylinders.",
+    "detailed_history": "Established as a premier Tier-1 supplier, Newtech Autocomponents Pvt Ltd specializes in high-precision machining of critical automotive and industrial components. With advanced state-of-the-art CNC, HMC, VMC, and VTL machining capability backed by ZEISS CMM Metrology inspection, the company serves leading global automotive OEMs and heavy hydraulic equipment manufacturers with unyielding quality and reliability.",
+    "vision": "To be the globally preferred manufacturing partner for high-precision automotive and hydraulic components through technological excellence and zero-defect quality.",
+    "mission": "Deliver world-class machined components by continuously upgrading manufacturing technology, empowering skilled engineering talent, and exceeding customer expectations.",
+    "quality_policy_summary": "We at Newtech Autocomponents are committed to manufacturing products with global quality standards, ensuring zero defects, timely delivery, and continuous improvement in all operational processes.",
+    "turnover_highlight": "₹111.34 Crores (FY 2024-25)",
+    "monthly_volume_highlight": "613,000+ Nos/Month (~7.3M/Year)",
+    "workforce_total": "1,060+",
+    "technical_staff": "220",
+    "design_development_staff": "10",
+    "admin_staff": "130",
+    "machine_operators": "700",
+    "export_destinations": "United States, Finland, Sweden, Poland, Romania, Brazil",
+    "is_active": true,
+    "updated_at": "2026-08-07T04:51:43.569Z"
+  }
+},
+{
+  "model": "company.companystatistic",
+  "pk": 1,
+  "fields": {
+    "title": "Manufacturing Plants",
+    "value": "10+",
+    "suffix": "Units",
+    "description": "Multi-location manufacturing facilities",
+    "icon_name": "factory",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "company.companystatistic",
+  "pk": 2,
+  "fields": {
+    "title": "Machinery Fleet",
+    "value": "230+",
+    "suffix": "Units",
+    "description": "CNC, VTL, VMC, HMC, SPM machines",
+    "icon_name": "cpu",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "company.companystatistic",
+  "pk": 3,
+  "fields": {
+    "title": "Quality Rating",
+    "value": "IATF 16949",
+    "suffix": "Certified",
+    "description": "International Automotive Quality Standard",
+    "icon_name": "award",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "company.companystatistic",
+  "pk": 4,
+  "fields": {
+    "title": "Engineering Experience",
+    "value": "25+",
+    "suffix": "Years",
+    "description": "Precision machining and manufacturing history",
+    "icon_name": "check-circle",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "company.groupcompany",
+  "pk": 1,
+  "fields": {
+    "name": "New AutoTech Industries",
+    "slug": "new-autotech-industries",
+    "business_focus": "Manufacturing of construction-equipment hydraulic parts",
+    "description": "",
+    "logo": "",
+    "website_url": "",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "company.groupcompany",
+  "pk": 2,
+  "fields": {
+    "name": "New Tech Hydraulic Pvt Ltd",
+    "slug": "newtech-hydraulic",
+    "business_focus": "Manufacturing of hydraulic parts — export division",
+    "description": "",
+    "logo": "",
+    "website_url": "",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "company.groupcompany",
+  "pk": 3,
+  "fields": {
+    "name": "New Tech Auto Brakes",
+    "slug": "newtech-auto-brakes",
+    "business_focus": "Manufacturing of tractors wet braking parts",
+    "description": "",
+    "logo": "",
+    "website_url": "",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "company.milestone",
+  "pk": 1,
+  "fields": {
+    "year": "1998",
+    "title": "Company Establishment",
+    "description": "Founded as a precision machining facility dedicated to automotive engineering.",
+    "achievement": "",
+    "image": "",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "company.milestone",
+  "pk": 2,
+  "fields": {
+    "year": "2006",
+    "title": "Expansion & ISO Certification",
+    "description": "Expanded plant infrastructure and achieved early international quality certifications.",
+    "achievement": "",
+    "image": "",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "company.milestone",
+  "pk": 3,
+  "fields": {
+    "year": "2014",
+    "title": "Multi-Plant Manufacturing",
+    "description": "Expanded multi-location plant footprint across Thirumudivakkam industrial cluster.",
+    "achievement": "",
+    "image": "",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "company.milestone",
+  "pk": 4,
+  "fields": {
+    "year": "2020",
+    "title": "IATF 16949:2016 Certification",
+    "description": "Achieved IATF 16949:2016 standard for automotive component manufacturing excellence.",
+    "achievement": "",
+    "image": "",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "company.milestone",
+  "pk": 5,
+  "fields": {
+    "year": "2023",
+    "title": "Plant 10 Gujarat Setup",
+    "description": "Established state-of-the-art Plant 10 in Gujarat to support nationwide OEM demand.",
+    "achievement": "",
+    "image": "",
+    "display_order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 1,
+  "fields": {
+    "name": "Automotive Components",
+    "slug": "automotive-components",
+    "description": "Precision machined automotive chassis and drivetrain components.",
+    "icon_name": "cog",
+    "image": "",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 2,
+  "fields": {
+    "name": "Braking Components",
+    "slug": "braking-components",
+    "description": "Heavy-duty braking discs, drums, hubs, and caliper mountings.",
+    "icon_name": "disc",
+    "image": "",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 3,
+  "fields": {
+    "name": "Knuckle",
+    "slug": "knuckle",
+    "description": "High-strength steering knuckles and suspension assemblies.",
+    "icon_name": "shield",
+    "image": "",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 4,
+  "fields": {
+    "name": "Differential Components",
+    "slug": "differential-components",
+    "description": "Differential cases, carriers, gears, and axle housings.",
+    "icon_name": "settings",
+    "image": "",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 5,
+  "fields": {
+    "name": "Hydraulic Components",
+    "slug": "hydraulic-components",
+    "description": "Hydraulic cylinders, Pistons, Head End Covers, Rod Eyes, and Cap End Covers.",
+    "icon_name": "droplet",
+    "image": "",
+    "display_order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 6,
+  "fields": {
+    "name": "Wet Braking Components",
+    "slug": "wet-braking-components",
+    "description": "Tractor and off-highway vehicle wet braking housings and plates.",
+    "icon_name": "sliders",
+    "image": "",
+    "display_order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Precision Engine & Chassis Brackets",
+    "slug": "high-precision-brackets",
+    "short_description": "Structural engine and chassis mounting brackets for commercial vehicles.",
+    "detailed_description": "Structural engine and chassis mounting brackets for commercial vehicles. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": true,
+    "is_active": true,
+    "display_order": 1,
+    "created_at": "2026-08-07T04:51:43.923Z",
+    "updated_at": "2026-08-07T04:51:43.923Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Transmission Shafts & Housings",
+    "slug": "transmission-shafts",
+    "short_description": "Precision turned and milled drivetrain shaft assemblies.",
+    "detailed_description": "Precision turned and milled drivetrain shaft assemblies. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 2,
+    "created_at": "2026-08-07T04:51:43.955Z",
+    "updated_at": "2026-08-07T04:51:43.955Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "category": 2,
+    "name": "Heavy Duty Brake Drums & Hubs",
+    "slug": "brake-drums-hubs",
+    "short_description": "Balanced grey iron and ductile iron brake assemblies.",
+    "detailed_description": "Balanced grey iron and ductile iron brake assemblies. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": true,
+    "is_active": true,
+    "display_order": 1,
+    "created_at": "2026-08-07T04:51:44.015Z",
+    "updated_at": "2026-08-07T04:51:44.015Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "category": 2,
+    "name": "Brake Caliper Support Housing",
+    "slug": "caliper-support-housing",
+    "short_description": "High-rigidity caliper anchor housings for automotive braking.",
+    "detailed_description": "High-rigidity caliper anchor housings for automotive braking. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 2,
+    "created_at": "2026-08-07T04:51:44.043Z",
+    "updated_at": "2026-08-07T04:51:44.043Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "category": 3,
+    "name": "Commercial Vehicle Steering Knuckle",
+    "slug": "steering-knuckle",
+    "short_description": "Precision CNC machined ductile iron steering knuckles for heavy axles.",
+    "detailed_description": "Precision CNC machined ductile iron steering knuckles for heavy axles. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": true,
+    "is_active": true,
+    "display_order": 1,
+    "created_at": "2026-08-07T04:51:44.101Z",
+    "updated_at": "2026-10-01T07:05:53.072Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 6,
+  "fields": {
+    "category": 3,
+    "name": "Front Axle Steering Arm Knuckle",
+    "slug": "front-axle-knuckle",
+    "short_description": "Forged and machined axle knuckles with high fatigue limits.",
+    "detailed_description": "Forged and machined axle knuckles with high fatigue limits. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 2,
+    "created_at": "2026-08-07T04:51:44.133Z",
+    "updated_at": "2026-08-07T04:51:44.133Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 7,
+  "fields": {
+    "category": 4,
+    "name": "Differential Case Assembly",
+    "slug": "differential-case",
+    "short_description": "Precision bored and turned differential carrier cases.",
+    "detailed_description": "Precision bored and turned differential carrier cases. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": true,
+    "is_active": true,
+    "display_order": 1,
+    "created_at": "2026-08-07T04:51:44.190Z",
+    "updated_at": "2026-08-07T04:51:44.190Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 8,
+  "fields": {
+    "category": 4,
+    "name": "Axle Differential Housing",
+    "slug": "differential-housing",
+    "short_description": "Heavy vehicle rear axle differential housings.",
+    "detailed_description": "Heavy vehicle rear axle differential housings. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 2,
+    "created_at": "2026-08-07T04:51:44.220Z",
+    "updated_at": "2026-08-07T04:51:44.220Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 9,
+  "fields": {
+    "category": 5,
+    "name": "Hydraulic Cylinder Piston",
+    "slug": "hydraulic-piston",
+    "short_description": "High precision ground hydraulic cylinder pistons for construction equipment.",
+    "detailed_description": "High precision ground hydraulic cylinder pistons for construction equipment. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": true,
+    "is_active": true,
+    "display_order": 1,
+    "created_at": "2026-08-07T04:51:44.278Z",
+    "updated_at": "2026-08-07T04:51:44.278Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 10,
+  "fields": {
+    "category": 5,
+    "name": "Head End Cover",
+    "slug": "head-end-cover",
+    "short_description": "CNC machined head end covers for heavy hydraulic rams.",
+    "detailed_description": "CNC machined head end covers for heavy hydraulic rams. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 2,
+    "created_at": "2026-08-07T04:51:44.311Z",
+    "updated_at": "2026-08-07T04:51:44.311Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 11,
+  "fields": {
+    "category": 5,
+    "name": "Hydraulic Rod Eye",
+    "slug": "hydraulic-rod-eye",
+    "short_description": "Forged steel rod eyes machined to exact pin tolerances.",
+    "detailed_description": "Forged steel rod eyes machined to exact pin tolerances. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 3,
+    "created_at": "2026-08-07T04:51:44.337Z",
+    "updated_at": "2026-08-07T04:51:44.337Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 12,
+  "fields": {
+    "category": 5,
+    "name": "Cap End Cover",
+    "slug": "cap-end-cover",
+    "short_description": "Heavy duty cap end covers for construction hydraulic actuators.",
+    "detailed_description": "Heavy duty cap end covers for construction hydraulic actuators. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 4,
+    "created_at": "2026-08-07T04:51:44.366Z",
+    "updated_at": "2026-08-07T07:33:18.673Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 13,
+  "fields": {
+    "category": 6,
+    "name": "Tractor Wet Braking Housing",
+    "slug": "tractor-wet-brake",
+    "short_description": "Oil-immersed wet braking system housings for agricultural tractors.",
+    "detailed_description": "Oil-immersed wet braking system housings for agricultural tractors. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": true,
+    "is_active": true,
+    "display_order": 1,
+    "created_at": "2026-08-07T04:51:44.422Z",
+    "updated_at": "2026-08-07T04:51:44.422Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 14,
+  "fields": {
+    "category": 6,
+    "name": "Off-Highway Wet Brake Reaction Plate",
+    "slug": "off-highway-reaction-plate",
+    "short_description": "Heat treated wet braking reaction plates and friction disc carriers.",
+    "detailed_description": "Heat treated wet braking reaction plates and friction disc carriers. Manufactured to strict engineering tolerances using multi-axis CNC machining, rigorous metrology testing, and surface treatments.",
+    "applications": "Automotive OEMs, Commercial Vehicles, Tractors, Heavy Hydraulic Excavators & Loaders",
+    "specifications": "Material: Ductile Iron / Forged Alloy Steel; Tolerance: +/- 0.005mm; Surface Finish: Ra 0.4",
+    "monthly_volume": "",
+    "oem_platforms": "",
+    "tier1_customer": "",
+    "primary_image": "",
+    "is_featured": false,
+    "is_active": true,
+    "display_order": 2,
+    "created_at": "2026-08-07T04:51:44.451Z",
+    "updated_at": "2026-08-07T04:51:44.451Z"
+  }
+},
+{
+  "model": "manufacturing.plant",
+  "pk": 1,
+  "fields": {
+    "plant_number": "Plant 1",
+    "name": "Main Machining Unit 1",
+    "location": "Thirumudivakkam, Chennai",
+    "plot_no": "",
+    "address": "SIDCO Industrial Estate, Thirumudivakkam, Chennai - 600 044",
+    "description": "Primary CNC Turning & VMC Machining Center for automotive braking components.",
+    "latitude": null,
+    "longitude": null,
+    "image": "",
+    "capabilities": "CNC Turning, VMC Milling, HMC Boring, VTL Turning, Metrology Quality Inspection",
+    "machine_fleet_summary": "",
+    "status": "Fully Operational Unit",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.plant",
+  "pk": 2,
+  "fields": {
+    "plant_number": "Plant 2",
+    "name": "Hydraulic Components Unit 2",
+    "location": "Thirumudivakkam, Chennai",
+    "plot_no": "",
+    "address": "SIDCO Industrial Estate, Thirumudivakkam, Chennai - 600 044",
+    "description": "Dedicated hydraulic cylinder piston and cover machining unit.",
+    "latitude": null,
+    "longitude": null,
+    "image": "",
+    "capabilities": "CNC Turning, VMC Milling, HMC Boring, VTL Turning, Metrology Quality Inspection",
+    "machine_fleet_summary": "",
+    "status": "Fully Operational Unit",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.plant",
+  "pk": 3,
+  "fields": {
+    "plant_number": "Plant 3",
+    "name": "Heavy Machine Facility 3",
+    "location": "Thirumudivakkam, Chennai",
+    "plot_no": "",
+    "address": "SIDCO Industrial Estate, Thirumudivakkam, Chennai - 600 044",
+    "description": "VTL and HMC machining for heavy differential cases and steering knuckles.",
+    "latitude": null,
+    "longitude": null,
+    "image": "",
+    "capabilities": "CNC Turning, VMC Milling, HMC Boring, VTL Turning, Metrology Quality Inspection",
+    "machine_fleet_summary": "",
+    "status": "Fully Operational Unit",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.plant",
+  "pk": 4,
+  "fields": {
+    "plant_number": "Plant 10",
+    "name": "Gujarat Manufacturing Plant 10",
+    "location": "Gujarat State",
+    "plot_no": "",
+    "address": "Industrial GIDC Zone, Gujarat, India",
+    "description": "State-of-the-art automated machining plant serving Western India OEM hubs.",
+    "latitude": null,
+    "longitude": null,
+    "image": "",
+    "capabilities": "CNC Turning, VMC Milling, HMC Boring, VTL Turning, Metrology Quality Inspection",
+    "machine_fleet_summary": "",
+    "status": "Fully Operational Unit",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.machinecategory",
+  "pk": 1,
+  "fields": {
+    "name": "CNC",
+    "description": "Computer Numerical Control Turning Centers",
+    "display_order": 1
+  }
+},
+{
+  "model": "manufacturing.machinecategory",
+  "pk": 2,
+  "fields": {
+    "name": "VMC",
+    "description": "Vertical Machining Centers",
+    "display_order": 2
+  }
+},
+{
+  "model": "manufacturing.machinecategory",
+  "pk": 3,
+  "fields": {
+    "name": "HMC",
+    "description": "Horizontal Machining Centers",
+    "display_order": 3
+  }
+},
+{
+  "model": "manufacturing.machinecategory",
+  "pk": 4,
+  "fields": {
+    "name": "VTL",
+    "description": "Vertical Turret Lathes",
+    "display_order": 4
+  }
+},
+{
+  "model": "manufacturing.machinecategory",
+  "pk": 5,
+  "fields": {
+    "name": "CGM",
+    "description": "Cylindrical Grinding Machines",
+    "display_order": 5
+  }
+},
+{
+  "model": "manufacturing.machinecategory",
+  "pk": 6,
+  "fields": {
+    "name": "SPM",
+    "description": "Special Purpose Machines",
+    "display_order": 6
+  }
+},
+{
+  "model": "manufacturing.machine",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "High-Precision CNC Machining Battery",
+    "technical_specs": "Multi-axis multi-spindle capability, high rigidity bed structure, sub-micron repeatability.",
+    "image": "",
+    "count_note": "Active Production Fleet",
+    "is_special_machine": false,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.machine",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "name": "High-Precision VMC Machining Battery",
+    "technical_specs": "Multi-axis multi-spindle capability, high rigidity bed structure, sub-micron repeatability.",
+    "image": "",
+    "count_note": "Active Production Fleet",
+    "is_special_machine": false,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.machine",
+  "pk": 3,
+  "fields": {
+    "category": 3,
+    "name": "High-Precision HMC Machining Battery",
+    "technical_specs": "Multi-axis multi-spindle capability, high rigidity bed structure, sub-micron repeatability.",
+    "image": "",
+    "count_note": "Active Production Fleet",
+    "is_special_machine": false,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.machine",
+  "pk": 4,
+  "fields": {
+    "category": 4,
+    "name": "High-Precision VTL Machining Battery",
+    "technical_specs": "Multi-axis multi-spindle capability, high rigidity bed structure, sub-micron repeatability.",
+    "image": "",
+    "count_note": "Active Production Fleet",
+    "is_special_machine": false,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.machine",
+  "pk": 5,
+  "fields": {
+    "category": 5,
+    "name": "High-Precision CGM Machining Battery",
+    "technical_specs": "Multi-axis multi-spindle capability, high rigidity bed structure, sub-micron repeatability.",
+    "image": "",
+    "count_note": "Active Production Fleet",
+    "is_special_machine": false,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "manufacturing.machine",
+  "pk": 6,
+  "fields": {
+    "category": 6,
+    "name": "High-Precision SPM Machining Battery",
+    "technical_specs": "Multi-axis multi-spindle capability, high rigidity bed structure, sub-micron repeatability.",
+    "image": "",
+    "count_note": "Active Production Fleet",
+    "is_special_machine": false,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualitypolicy",
+  "pk": 1,
+  "fields": {
+    "title": "IATF 16949:2016 Certified Quality System Policy",
+    "summary": "Newtech Autocomponents Pvt Ltd is committed to zero defects, 100% on-time delivery, and continuous process optimization across all manufacturing facilities.",
+    "detailed_points": "1. Strict adherence to IATF 16949 automotive standards.\n2. In-process inspection using ZEISS 3D Coordinate Measuring Machines.\n3. Continuous training of metrology engineers and technicians.\n4. Complete traceability of raw materials and finished parts.",
+    "is_active": true,
+    "updated_at": "2026-08-07T04:51:44.899Z"
+  }
+},
+{
+  "model": "quality.certification",
+  "pk": 1,
+  "fields": {
+    "name": "IATF 16949:2016 Certification",
+    "certificate_number": "IATF-REG-992016",
+    "issuing_organization": "TÜV NORD Quality Assurance",
+    "site_location": "",
+    "issue_date": null,
+    "expiry_date": null,
+    "certificate_document": "",
+    "certificate_image": "",
+    "description": "Quality Management System for Automotive Components",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.certification",
+  "pk": 2,
+  "fields": {
+    "name": "ISO 9001:2015 Certification",
+    "certificate_number": "ISO-9001-QUAL",
+    "issuing_organization": "TÜV NORD",
+    "site_location": "",
+    "issue_date": null,
+    "expiry_date": null,
+    "certificate_document": "",
+    "certificate_image": "",
+    "description": "Quality Management System Standard",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualityequipment",
+  "pk": 1,
+  "fields": {
+    "name": "ZEISS Contura G2 CMM",
+    "brand": "ZEISS",
+    "specifications": "",
+    "description": "3D Coordinate Measuring Machine with sub-micron volumetric precision for complex geometries.",
+    "image": "",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualityequipment",
+  "pk": 2,
+  "fields": {
+    "name": "ZEISS Contour Graph",
+    "brand": "ZEISS",
+    "specifications": "",
+    "description": "High-resolution surface contour and profile measurement instrument.",
+    "image": "",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualityequipment",
+  "pk": 3,
+  "fields": {
+    "name": "ZEISS Surface Finish Tester",
+    "brand": "ZEISS",
+    "specifications": "",
+    "description": "Precision surface roughness tester for critical hydraulic sealing faces.",
+    "image": "",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualityequipment",
+  "pk": 4,
+  "fields": {
+    "name": "ZEISS Vista CMM",
+    "brand": "ZEISS",
+    "specifications": "",
+    "description": "Fast optical and tactile CMM inspection station.",
+    "image": "",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualityequipment",
+  "pk": 5,
+  "fields": {
+    "name": "ZEISS Spectrum CMM",
+    "brand": "ZEISS",
+    "specifications": "",
+    "description": "High precision 3D bridge-type CMM measuring system.",
+    "image": "",
+    "display_order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "quality.qualityequipment",
+  "pk": 6,
+  "fields": {
+    "name": "Profile Projector & 2D Height Master",
+    "brand": "Mitutoyo",
+    "specifications": "",
+    "description": "Optical 2D measuring projection system and high-accuracy digital height gauge.",
+    "image": "",
+    "display_order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 1,
+  "fields": {
+    "name": "Automotive Tier-1 OEM Partner A",
+    "logo": "",
+    "industry_type": "OEM",
+    "description": "Automotive - Machined braking and knuckle component supplier.",
+    "key_platforms": "",
+    "business_share": "",
+    "website": "",
+    "approved_for_public_display": true,
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 2,
+  "fields": {
+    "name": "Hydraulic Machinery OEM Partner B",
+    "logo": "",
+    "industry_type": "HYDRAULIC",
+    "description": "Hydraulic - Hydraulic cylinder piston and end cover supplier.",
+    "key_platforms": "",
+    "business_share": "",
+    "website": "",
+    "approved_for_public_display": true,
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 3,
+  "fields": {
+    "name": "Commercial Vehicle OEM Partner C",
+    "logo": "",
+    "industry_type": "OEM",
+    "description": "Automotive - Heavy commercial axle differential housing supplier.",
+    "key_platforms": "",
+    "business_share": "",
+    "website": "",
+    "approved_for_public_display": true,
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 4,
+  "fields": {
+    "name": "Tractor & Farm Equipment OEM D",
+    "logo": "",
+    "industry_type": "TIER1",
+    "description": "Automotive - Tractor wet braking system housings and disc carrier supplier.",
+    "key_platforms": "",
+    "business_share": "",
+    "website": "",
+    "approved_for_public_display": true,
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.facilityarea",
+  "pk": 2,
+  "fields": {
+    "name": "Metrology & Quality Assurance Laboratory",
+    "slug": "metrology-lab",
+    "description": "Temperature-controlled precision inspection room featuring ZEISS 3D CMM equipment.",
+    "cover_image": "facilities/covers/Metro_cover.png",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.facilityarea",
+  "pk": 3,
+  "fields": {
+    "name": "Final Inspection & Display Board Area",
+    "slug": "final-inspection",
+    "description": "Systematic part audit, packaging, and zero-defect visual display board area.",
+    "cover_image": "facilities/covers/final_ispection_cover.png",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.facilityarea",
+  "pk": 4,
+  "fields": {
+    "name": "Administration & Technical Engineering Block",
+    "slug": "admin-block",
+    "description": "Corporate office, design workstation center, and customer conference rooms.",
+    "cover_image": "",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.facilityarea",
+  "pk": 7,
+  "fields": {
+    "name": "Shop Floor & CNC Production",
+    "slug": "shop-floor-cnc-production",
+    "description": "We have world class shop floor",
+    "cover_image": "facilities/covers/shop_cover.png",
+    "display_order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.galleryimage",
+  "pk": 2,
+  "fields": {
+    "facility_area": 2,
+    "title": "Metrology & Quality Assurance Laboratory View",
+    "category_tag": "METROLOGY",
+    "image": "facilities/gallery/Metrology_GwWb1oU.png",
+    "description": "Operational photo of Metrology & Quality Assurance Laboratory at Newtech Autocomponents Pvt Ltd.",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.galleryimage",
+  "pk": 7,
+  "fields": {
+    "facility_area": 7,
+    "title": "Shop floor",
+    "category_tag": "SHOP_FLOOR",
+    "image": "facilities/gallery/Shopfloor_fTFgcCm.png",
+    "description": "",
+    "display_order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "facilities.galleryimage",
+  "pk": 8,
+  "fields": {
+    "facility_area": 3,
+    "title": "Final Inspection & Display Board Area",
+    "category_tag": "INFRASTRUCTURE",
+    "image": "facilities/covers/final_ispection_cover.png",
+    "description": "Systematic part audit, packaging, and zero-defect visual display board area.",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "careers.jobopening",
+  "pk": 5,
+  "fields": {
+    "title": "cnc machine operator",
+    "slug": "cnc-machine-operator",
+    "department": "operator",
+    "location": "Thirumudivakkam, Chennai",
+    "employment_type": "FULL_TIME",
+    "experience_required": "0-3",
+    "qualification": "B.E /B.TECH",
+    "description": "sdf",
+    "responsibilities": "manodeepak",
+    "required_skills": "python",
+    "closing_date": "2026-08-12",
+    "is_active": true,
+    "created_at": "2026-08-08T06:40:15.475Z"
+  }
+}
+]
